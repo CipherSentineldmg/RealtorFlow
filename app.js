@@ -1,8 +1,13 @@
 // RealtorFlow Command Center — app.js
-// License key format: RF-PRO-XXXX-XXXX where each X is an uppercase letter or digit (A-Z, 0-9).
-// Validation is offline only: format check + checksum.
-// Checksum: sum of char codes of the 8 key characters; valid when sum % 7 === 0.
-// Example of a valid key (checksum: 8 x "1" = 392, 392 % 7 === 0): RF-PRO-1111-1111.
+// License key formats (both accepted):
+// 1) RF-PRO-XXXX-XXXX where each X is an uppercase letter or digit (A-Z, 0-9).
+//    Validation is offline only: format check + checksum.
+//    Checksum: sum of char codes of the 8 key characters; valid when sum % 7 === 0.
+//    Example of a valid key (checksum: 8 x "1" = 392, 392 % 7 === 0): RF-PRO-1111-1111.
+// 2) Gumroad license key: XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX (8-8-8-8, A-Z, 0-9).
+//    Validation is format-only offline; Gumroad validates the key server-side at purchase.
+//    Example: AAAAAAAA-BBBBBBBB-CCCCCCCC-DDDDDDDD.
+// Buy Pro ($39 USD, one-time): https://gumroad.com
 const LS_KEY = "realtorflow_license";
 const LS_LEADS = "realtorflow_leads";
 
@@ -35,7 +40,10 @@ const PROMPTS = [
 ];
 
 function isValidLicense(key) {
-  const m = /^RF-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec((key || "").trim().toUpperCase());
+  const k = (key || "").trim().toUpperCase();
+  // Gumroad license key: 8-8-8-8 uppercase letters/digits (format only; Gumroad validates server-side).
+  if (/^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/.test(k)) return true;
+  const m = /^RF-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(k);
   if (!m) return false;
   const chars = (m[1] + m[2]).split("");
   const sum = chars.reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -160,7 +168,7 @@ function unlockPro() {
     applyLicense();
     document.getElementById("license-msg").textContent = "Pro unlocked. Welcome!";
   } else {
-    document.getElementById("license-msg").textContent = "Invalid license key. Check the format: RF-PRO-XXXX-XXXX.";
+    document.getElementById("license-msg").textContent = "Invalid license key. Check the format: RF-PRO-XXXX-XXXX or Gumroad XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX.";
   }
 }
 
