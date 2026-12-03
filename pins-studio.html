@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>RealtorFlow Pins Studio (Private)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  .pin { width: 1000px; height: 1500px; }
+  .pin h2 { font-size: 64px; line-height: 1.15; }
+  .pin p { font-size: 30px; line-height: 1.4; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900">
+<header class="max-w-6xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold">RealtorFlow Pins Studio — Private</h1>
+  <p class="text-sm text-slate-600">10 Pinterest visuals (1000 × 1500 px). Click Export PNG to download each one.</p>
+</header>
+<main class="max-w-6xl mx-auto px-4 pb-12 grid grid-cols-1 md:grid-cols-2 gap-8" id="gallery"></main>
+<script>
+const PINS = [
+  { title: "First-Time Home Buyer Guide", sub: "Buy your first home with confidence — budget, pre-approval, offers & closing.", bg: "linear-gradient(160deg,#0f766e,#134e4a)", accent: "#fbbf24" },
+  { title: "Luxury Condos for Sale", sub: "High-end condos with skyline views, concierge service & premium finishes.", bg: "linear-gradient(160deg,#1e293b,#0f172a)", accent: "#f59e0b" },
+  { title: "Waterfront Homes for Sale", sub: "Lakefront, riverfront & oceanfront property — what to check before you buy.", bg: "linear-gradient(160deg,#0369a1,#082f49)", accent: "#38bdf8" },
+  { title: "Downsizing Homes for Seniors", sub: "Smaller homes, simpler living — single-level comfort & 55+ communities.", bg: "linear-gradient(160deg,#92400e,#451a03)", accent: "#fde68a" },
+  { title: "Relocation Guide", sub: "Moving to a new city? Neighborhoods, commute, schools & cost of living.", bg: "linear-gradient(160deg,#4d7c0f,#1a2e05)", accent: "#bef264" },
+  { title: "Investment Rental Properties", sub: "How to buy cash-flowing rentals — cap rate, cash flow & tenant screening.", bg: "linear-gradient(160deg,#7c3aed,#2e1065)", accent: "#c4b5fd" },
+  { title: "New Construction Homes", sub: "Builder incentives, upgrades & timelines — buying a brand-new home in 2026.", bg: "linear-gradient(160deg,#be185d,#500724)", accent: "#fbcfe8" },
+  { title: "Fixer-Upper Homes for Sale", sub: "Buy, budget & renovate — inspection red flags and loans that cover repairs.", bg: "linear-gradient(160deg,#b45309,#451a03)", accent: "#fcd34d" },
+  { title: "Multifamily Homes for Sale", sub: "Duplexes & triplexes — house hacking basics to offset your mortgage.", bg: "linear-gradient(160deg,#0e7490,#164e63)", accent: "#67e8f9" },
+  { title: "Pet-Friendly Homes for Sale", sub: "Fenced yards, dog parks & pet-friendly HOAs — space your pets will love.", bg: "linear-gradient(160deg,#15803d,#052e16)", accent: "#86efac" }
+];
+
+const gallery = document.getElementById("gallery");
+PINS.forEach(function (pin, i) {
+  const wrap = document.createElement("div");
+  wrap.className = "bg-white rounded-xl shadow p-4";
+  const card = document.createElement("div");
+  card.className = "pin flex flex-col justify-between p-12 text-white rounded-lg overflow-hidden";
+  card.id = "pin-" + i;
+  card.style.background = pin.bg;
+  card.innerHTML =
+    '<div><p style="color:' + pin.accent + ';font-weight:700;letter-spacing:2px;">REALTORFLOW</p>' +
+    '<h2 class="font-bold mt-6">' + pin.title + '</h2></div>' +
+    '<div><p>' + pin.sub + '</p><p class="mt-8 font-bold" style="color:' + pin.accent + ';">RealtorFlow &rarr; Free tools for agents</p></div>';
+  const btn = document.createElement("button");
+  btn.className = "mt-4 w-full bg-slate-900 text-white font-bold py-3 rounded";
+  btn.textContent = "Export PNG — " + pin.title;
+  btn.onclick = function () {
+    html2canvas(card, { width: 1000, height: 1500, scale: 1 }).then(function (canvas) {
+      const a = document.createElement("a");
+      a.download = "realtorflow-pin-" + (i + 1) + ".png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+  };
+  wrap.appendChild(card);
+  wrap.appendChild(btn);
+  gallery.appendChild(wrap);
+});
+</script>
+</body>
+</html>

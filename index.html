@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RealtorFlow Command Center — Listing Generator, Mini-CRM & AI Prompts</title>
+<meta name="description" content="RealtorFlow Command Center: a free listing generator for US residential real estate agents, plus Pro Mini-CRM and 25 AI prompts.">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900">
+<header class="bg-slate-900 text-white">
+  <div class="max-w-4xl mx-auto px-4 py-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold">RealtorFlow Command Center</h1>
+      <p class="text-sm text-slate-300">Listing generator, Mini-CRM &amp; AI prompt vault for US residential real estate agents.</p>
+    </div>
+    <span id="free-badge" class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">FREE</span>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+
+  <section class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-xl font-bold mb-1">Listing Generator — Free</h2>
+    <p class="text-sm text-slate-600 mb-4">Fill in the details and get a title, description, and hashtags you can copy and share.</p>
+    <form id="gen-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <label class="block text-sm font-medium">Street address<input id="f-address" type="text" class="mt-1 w-full border rounded px-3 py-2" placeholder="123 Main St"></label>
+      <label class="block text-sm font-medium">City<input id="f-city" type="text" class="mt-1 w-full border rounded px-3 py-2" placeholder="Austin"></label>
+      <label class="block text-sm font-medium">State<input id="f-state" type="text" class="mt-1 w-full border rounded px-3 py-2" placeholder="TX" maxlength="2"></label>
+      <label class="block text-sm font-medium">Price (USD)<input id="f-price" type="number" min="0" class="mt-1 w-full border rounded px-3 py-2" placeholder="425000"></label>
+      <label class="block text-sm font-medium">Bedrooms<input id="f-beds" type="number" min="0" class="mt-1 w-full border rounded px-3 py-2" placeholder="3"></label>
+      <label class="block text-sm font-medium">Bathrooms<input id="f-baths" type="number" min="0" step="0.5" class="mt-1 w-full border rounded px-3 py-2" placeholder="2"></label>
+      <label class="block text-sm font-medium">Square feet<input id="f-sqft" type="number" min="0" class="mt-1 w-full border rounded px-3 py-2" placeholder="1800"></label>
+      <label class="block text-sm font-medium">Property type
+        <select id="f-type" class="mt-1 w-full border rounded px-3 py-2">
+          <option value="home">Home</option><option value="condo">Condo</option><option value="townhome">Townhome</option>
+          <option value="single-family home">Single-family home</option><option value="duplex">Duplex</option><option value="luxury home">Luxury home</option>
+        </select>
+      </label>
+      <label class="block text-sm font-medium sm:col-span-2">Tone
+        <select id="f-tone" class="mt-1 w-full border rounded px-3 py-2">
+          <option>Professional</option><option>Luxury</option><option>Family</option><option>Investor</option>
+        </select>
+      </label>
+      <button type="submit" class="sm:col-span-2 bg-slate-900 text-white font-bold py-3 rounded hover:bg-slate-700">Generate Listing</button>
+    </form>
+    <div id="output" class="hidden mt-6 space-y-4">
+      <div><h3 class="font-bold text-sm">Title</h3><p id="out-title" class="text-sm"></p><button id="btn-copy-title" type="button" class="text-sm text-blue-700 underline">Copy title</button></div>
+      <div><h3 class="font-bold text-sm">Description</h3><p id="out-desc" class="text-sm"></p><button id="btn-copy-desc" type="button" class="text-sm text-blue-700 underline">Copy description</button></div>
+      <div><h3 class="font-bold text-sm">Hashtags</h3><p id="out-tags" class="text-sm"></p><button id="btn-copy-tags" type="button" class="text-sm text-blue-700 underline">Copy hashtags</button></div>
+      <button id="btn-share" type="button" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded">Share listing</button>
+    </div>
+  </section>
+
+  <section class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-xl font-bold mb-1">Pro — $39 USD (one-time)</h2>
+    <p class="text-sm text-slate-600 mb-4">Unlock the Mini-CRM and the vault of 25 AI prompts with your license key. Format: RF-PRO-XXXX-XXXX.</p>
+    <form id="license-form" class="flex flex-col sm:flex-row gap-3">
+      <input id="license-key" type="text" class="flex-1 border rounded px-3 py-2 uppercase" placeholder="RF-PRO-XXXX-XXXX" autocomplete="off">
+      <button type="submit" class="bg-slate-900 text-white font-bold px-4 py-2 rounded">Unlock Pro</button>
+    </form>
+    <p id="license-msg" class="text-sm mt-2"></p>
+    <div id="pro-section" class="hidden mt-6 space-y-8">
+      <div>
+        <h3 class="text-lg font-bold mb-2">Mini-CRM</h3>
+        <p id="lead-count" class="text-sm text-slate-600 mb-2">0 leads</p>
+        <form id="lead-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <input id="l-name" type="text" class="border rounded px-3 py-2" placeholder="Name *" required>
+          <input id="l-email" type="email" class="border rounded px-3 py-2" placeholder="Email">
+          <input id="l-phone" type="tel" class="border rounded px-3 py-2" placeholder="Phone">
+          <select id="l-status" class="border rounded px-3 py-2"><option>New</option><option>Contacted</option><option>Tour scheduled</option><option>Offer</option><option>Closed</option><option>Lost</option></select>
+          <input id="l-notes" type="text" class="border rounded px-3 py-2 sm:col-span-2" placeholder="Notes">
+          <button type="submit" class="sm:col-span-2 bg-emerald-600 text-white font-bold py-2 rounded">Add lead</button>
+        </form>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead><tr class="text-sm text-slate-600"><th class="px-2 py-1">Name</th><th class="px-2 py-1">Email</th><th class="px-2 py-1">Phone</th><th class="px-2 py-1">Status</th><th class="px-2 py-1">Notes</th><th class="px-2 py-1"></th></tr></thead>
+            <tbody id="lead-rows"></tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Leads are stored only in this browser (localStorage). Nothing is sent to a server.</p>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold mb-2">AI Prompt Vault — 25 prompts</h3>
+        <ol id="prompt-list" class="space-y-2"></ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-slate-500">
+    <p>RealtorFlow — built for US residential real estate agents. Your data stays in your browser.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
