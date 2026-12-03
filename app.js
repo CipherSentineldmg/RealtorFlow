@@ -7,7 +7,7 @@
 // 2) Gumroad license key: XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX (8-8-8-8, A-Z, 0-9).
 //    Validation is format-only offline; Gumroad validates the key server-side at purchase.
 //    Example: AAAAAAAA-BBBBBBBB-CCCCCCCC-DDDDDDDD.
-// Buy Pro ($39 USD, one-time): https://gumroad.com
+// Buy Pro ($39 USD, one-time): https://carlight5.gumroad.com/l/xplsvn
 const LS_KEY = "realtorflow_license";
 const LS_LEADS = "realtorflow_leads";
 
